@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แบบทดสอบ · กิจกรรมชีวิตเพื่อสุขภาพแบบองค์รวม</title>
+<style>
+  :root{
+    --purple:#7c3aed; --purple-d:#5b21b6;
+    --blue:#0284c7; --pink:#db2777; --yellow:#e79806;
+    --ink:#26262f; --line:#e2ddef; --ok:#16a34a; --bad:#dc2626;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Sarabun','Segoe UI',system-ui,sans-serif;}
+  body{
+    background:linear-gradient(135deg,#efe9fd,#e2f2fb 50%,#fce7f2);
+    min-height:100vh; color:var(--ink); padding:16px;
+    display:flex; align-items:flex-start; justify-content:center;
+  }
+  .card{
+    background:#fff; width:100%; max-width:620px; border-radius:18px;
+    box-shadow:0 12px 40px rgba(91,33,182,.15); overflow:hidden; margin-top:12px;
+  }
+  .top{
+    background:linear-gradient(100deg,var(--purple),var(--blue) 60%,var(--pink));
+    color:#fff; padding:18px 22px;
+  }
+  .top h1{font-size:20px; font-weight:700; line-height:1.25;}
+  .top p{font-size:13px; opacity:.95; margin-top:2px;}
+  .body{padding:22px;}
+  label{display:block; font-weight:600; margin-bottom:6px; font-size:15px;}
+  input[type=text]{
+    width:100%; padding:12px 14px; border:2px solid var(--line);
+    border-radius:12px; font-size:16px; outline:none; transition:.2s;
+  }
+  input[type=text]:focus{border-color:var(--purple);}
+  .row{display:flex; gap:12px;}
+  .row>div{flex:1;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    background:var(--purple); color:#fff; border:none; border-radius:12px;
+    padding:13px 22px; font-size:16px; font-weight:600; cursor:pointer;
+    width:100%; margin-top:18px; transition:.15s;
+  }
+  .btn:hover{background:var(--purple-d);}
+  .btn:disabled{opacity:.5; cursor:not-allowed;}
+  .btn.ghost{background:#f1edfb; color:var(--purple-d);}
+  .btn.ghost:hover{background:#e6ddf9;}
+  .hidden{display:none;}
+  .meta{display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;}
+  .meta .qn{font-weight:700; color:var(--purple-d); font-size:15px;}
+  .meta .cnt{font-size:13px; color:#8a84a0;}
+  .bar{height:8px; background:#eee6fa; border-radius:6px; overflow:hidden; margin-bottom:18px;}
+  .bar>i{display:block; height:100%; background:linear-gradient(90deg,var(--purple),var(--pink)); transition:.3s; border-radius:6px;}
+  .qtext{font-size:18px; font-weight:600; line-height:1.45; margin-bottom:16px;}
+  .opt{
+    display:block; width:100%; text-align:left; background:#faf8ff;
+    border:2px solid var(--line); border-radius:13px; padding:13px 16px;
+    font-size:16px; margin-bottom:10px; cursor:pointer; transition:.12s; line-height:1.4;
+  }
+  .opt:hover{border-color:#c4b2ef; background:#f3eefe;}
+  .opt.sel{border-color:var(--purple); background:#efe7fd; font-weight:600;}
+  .nav{display:flex; gap:10px; margin-top:8px;}
+  .nav .btn{margin-top:0;}
+  .center{text-align:center;}
+  .score-num{font-size:52px; font-weight:800; color:var(--purple-d); line-height:1;}
+  .score-lbl{font-size:15px; color:#8a84a0; margin-top:4px;}
+  .badge{display:inline-block; padding:6px 16px; border-radius:20px; font-weight:600; font-size:15px; margin-top:14px;}
+  .spin{width:22px;height:22px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;display:inline-block;animation:sp .7s linear infinite;}
+  @keyframes sp{to{transform:rotate(360deg);}}
+  .note{font-size:13px; color:#8a84a0; margin-top:14px; text-align:center; line-height:1.5;}
+  .err{color:var(--bad); font-size:14px; margin-top:8px;}
+  .pill{display:inline-block; background:#f1edfb; color:var(--purple-d); border-radius:12px; padding:3px 12px; font-size:13px; font-weight:600;}
+  .lock{text-align:center; padding:10px 0;}
+  .lock .ico{font-size:46px; margin-bottom:6px;}
+  .lock h2{color:var(--purple-d); font-size:20px; margin-bottom:8px;}
+  .lock p{font-size:15px; color:#5c5670; line-height:1.55;}
+  .infobox{background:#f6f2fe; border:1px solid #e0d5f7; border-radius:12px; padding:12px 14px; font-size:14px; color:#4a3a69; margin-top:14px; line-height:1.5;}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top">
+    <h1>แบบทดสอบ · กิจกรรมชีวิตเพื่อสุขภาพแบบองค์รวม</h1>
+    <p>Holistic Health · 40 ข้อ · ไม่จำกัดเวลา · ทำได้ครั้งเดียว</p>
+  </div>
+  <div class="body">
+
+    <!-- STEP 0: ALREADY DONE (locked) -->
+    <div id="locked" class="hidden lock">
+      <div class="ico">🔒</div>
+      <h2>คุณทำแบบทดสอบนี้ไปแล้ว</h2>
+      <p id="lockedInfo"></p>
+      <div class="infobox">แบบทดสอบนี้อนุญาตให้ทำได้ <b>เพียงครั้งเดียว</b> ต่อคนเท่านั้น<br>หากมีข้อสงสัยกรุณาติดต่อครูผู้สอน</div>
+    </div>
+
+    <!-- STEP 1: START -->
+    <div id="start">
+      <label for="sName">ชื่อ-นามสกุล</label>
+      <input type="text" id="sName" placeholder="เช่น สมชาย ใจดี" autocomplete="off">
+      <div class="row" style="margin-top:14px;">
+        <div>
+          <label for="sClass">ชั้น/ห้อง</label>
+          <input type="text" id="sClass" placeholder="เช่น ม.6/1" autocomplete="off">
+        </div>
+        <div>
+          <label for="sNo">เลขที่</label>
+          <input type="text" id="sNo" placeholder="เช่น 12" autocomplete="off">
+        </div>
+      </div>
+      <button class="btn" id="startBtn">เริ่มทำแบบทดสอบ &rarr;</button>
+      <p class="note">มีทั้งหมด 40 ข้อ · คำถามจะสุ่มลำดับไม่ซ้ำกันในแต่ละคน<br><b>ทำได้เพียงครั้งเดียว</b> · ทำครบทุกข้อจึงจะส่งได้</p>
+      <p class="err hidden" id="startErr">กรุณากรอกชื่อ-นามสกุล ชั้น/ห้อง และเลขที่ให้ครบก่อนเริ่ม</p>
+    </div>
+
+    <!-- STEP 2: QUIZ -->
+    <div id="quiz" class="hidden">
+      <div class="meta">
+        <span class="qn" id="qnLabel">ข้อ 1</span>
+        <span class="cnt"><span class="pill" id="answeredCnt">ตอบแล้ว 0/40</span></span>
+      </div>
+      <div class="bar"><i id="progBar" style="width:0%"></i></div>
+      <div class="qtext" id="qText"></div>
+      <div id="optWrap"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn" style="flex:.6">&larr; ก่อนหน้า</button>
+        <button class="btn" id="nextBtn">ถัดไป &rarr;</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: RESULT -->
+    <div id="result" class="hidden center">
+      <div class="score-num"><span id="scoreVal">0</span> / 40</div>
+      <div class="score-lbl">คะแนนของคุณ</div>
+      <div id="badge" class="badge"></div>
+      <p class="note" id="doneInfo"></p>
+      <p class="note hidden" id="saveStatus"></p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ====== ⚙️ ตั้งค่า: วาง URL ของ Google Apps Script Web App ตรงนี้ ======
+const SHEET_URL = "https://script.google.com/macros/s/AKfycby5UCj5y0Z3Iutaas8HpF_l26XW32GHTdBNCN9K3tw2086768aP3-DZt2Mydxd6KX2QYw/exec";
+// =====================================================================
+
+const QUESTIONS = [
+  // ===== หน่วยที่ 1 : แนวคิดสุขภาพองค์รวม (1-12) =====
+  {q:"ตามธรรมนูญสุขภาพขององค์การอนามัยโลก (WHO) สุขภาพหมายถึงข้อใด", o:["ปราศจากโรคและความพิการเท่านั้น","สภาวะความเป็นอยู่ที่ดีทั้งทางกาย จิต และสังคม","การมีร่างกายแข็งแรงเพียงอย่างเดียว","การไม่ต้องเข้าโรงพยาบาล"], a:1},
+  {q:"พ.ร.บ.สุขภาพแห่งชาติ พ.ศ.2550 เพิ่มมิติใดเข้ามาจากนิยามของ WHO", a:2, o:["ทางเศรษฐกิจ","ทางสิ่งแวดล้อม","ทางปัญญา","ทางการเมือง"]},
+  {q:"คำว่า “องค์รวม” (Holism) มาจากภาษากรีกคำว่าอะไร", a:0, o:["Holos","Health","Hoelth","Whole"]},
+  {q:"นิยามสุขภาพกลุ่มใดที่เน้น “ความเป็นสุขปราศจากโรค” และรักษาเสถียรภาพทางร่างกาย", a:1, o:["แนวคิดการปรับตัว","แนวคิดทางด้านคลินิก","แนวคิดการปฏิบัติตามบทบาท","แนวคิดจิตวิญญาณ"]},
+  {q:"สุขภาพเป็น “พลวัต (Dynamic)” หมายความว่าอย่างไร", a:2, o:["คงที่อยู่จุดเดียวเสมอ","ขึ้นกับกรรมพันธุ์เท่านั้น","เปลี่ยนแปลงตามความสามารถในการปรับตัว","เปลี่ยนเฉพาะเมื่อป่วย"]},
+  {q:"ปัจจัยที่มีผลต่อคุณภาพชีวิตมากที่สุด (ร้อยละ 53) คือข้อใด", a:0, o:["วิถีชีวิต","สิ่งแวดล้อม","กรรมพันธุ์","ระบบบริการสุขภาพ"]},
+  {q:"กรรมพันธุ์มีผลต่อคุณภาพชีวิตประมาณร้อยละเท่าใด", a:3, o:["53","31","25","16"]},
+  {q:"ภาวะสมดุลสุขภาพ (Wellness) เน้นเรื่องใดเป็นหลัก", a:1, o:["การรักษาเมื่อป่วย","การป้องกันก่อนเกิดโรค","การผ่าตัด","การใช้ยาปฏิชีวนะ"]},
+  {q:"ภาวะเจ็บป่วย (Illness) หมายถึงข้อใด", a:2, o:["การมีความสุขสมบูรณ์","การพัฒนาตนเองเต็มศักยภาพ","ภาวะเสียสมดุล มีอาการ (Sign) และอาการแสดง (Symptom)","การปรับตัวเข้ากับสิ่งแวดล้อม"]},
+  {q:"สุขภาพองค์รวมประกอบด้วยกี่มิติ", a:1, o:["3 มิติ","4 มิติ","5 มิติ","6 มิติ"]},
+  {q:"มิติสุขภาพด้านใดที่หมายถึงการมี EQ ดี ควบคุมอารมณ์และมองโลกในแง่ดี", a:0, o:["มิติทางจิต","มิติทางกาย","มิติทางสังคม","มิติทางจิตวิญญาณ"]},
+  {q:"จุดเน้นของภาวะสุขภาพองค์รวมคือข้อใด", a:3, o:["เน้นที่โรค","เน้นการรักษาในโรงพยาบาล","เน้นการใช้ยา","เน้นตัวบุคคลและการสร้างเสริมป้องกันโรค"]},
+
+  // ===== โภชนาการ (13-22) =====
+  {q:"หลัก 3 อ. 2 ส. ข้อ “อ” ตัวแรกหมายถึงอะไร", a:0, o:["อาหาร","ออกกำลังกาย","อารมณ์","อดทน"]},
+  {q:"“2 ส” ในหลัก 3 อ. 2 ส. หมายถึงข้อใด", a:2, o:["สะอาด-สดชื่น","สนุก-สบาย","ไม่สูบบุหรี่-ไม่ดื่มสุรา","สมาธิ-สงบ"]},
+  {q:"ตามหลักการออกกำลังกาย ควรออกอย่างน้อยสัปดาห์ละกี่วัน วันละกี่นาที", a:1, o:["3 วัน วันละ 10 นาที","5 วัน วันละ 30 นาที","7 วัน วันละ 60 นาที","2 วัน วันละ 45 นาที"]},
+  {q:"โภชนบัญญัติประการที่ 1 คือข้อใด", a:0, o:["กินอาหารครบ 5 หมู่ และดูแลน้ำหนัก","ดื่มนมให้เหมาะสมตามวัย","กินปลาเป็นประจำ","งดเครื่องดื่มแอลกอฮอล์"]},
+  {q:"วัยรุ่นควรดื่มน้ำสะอาดวันละกี่แก้ว", a:2, o:["2-3 แก้ว","4-5 แก้ว","6-8 แก้ว","10-12 แก้ว"]},
+  {q:"ตามตารางปริมาณอาหาร วัยรุ่นชายอายุ 14-18 ปี (2,000 kcal) ควรกินข้าว-แป้งกี่ทัพพี", a:1, o:["8 ทัพพี","10 ทัพพี","12 ทัพพี","6 ทัพพี"]},
+  {q:"ควรกินเกลือไม่เกินวันละเท่าใด", a:2, o:["3 ช้อนชา","2 ช้อนชา","1 ช้อนชา","ไม่จำกัด"]},
+  {q:"ผลไม้ 1 ส่วน ให้พลังงานประมาณกี่กิโลแคลอรี", a:1, o:["30 kcal","60 kcal","100 kcal","150 kcal"]},
+  {q:"ในประเทศไทยพบวัยรุ่นอายุ 15-18 ปี ป่วยด้วยโรคอ้วนประมาณร้อยละเท่าใด", a:0, o:["7.60","22.30","31.90","47.89"]},
+  {q:"“ทริคกินให้ผอม” แนะนำให้เปลี่ยนไข่ดาว/ไข่เจียวเป็นอะไร", a:2, o:["ไข่ผัด","ไข่ทอด","ไข่ต้ม/ไข่ตุ๋น","ไข่เยี่ยวม้า"]},
+
+  // ===== การนอนหลับ (23-30) =====
+  {q:"การนอนหลับที่ดี ควรใช้เวลาหลับหลังเข้านอนภายในกี่นาที", a:1, o:["5-10 นาที","20-30 นาที","45-60 นาที","1-2 ชั่วโมง"]},
+  {q:"การงีบกลางวัน (Power nap) ที่เหมาะสมควรนานเท่าใด", a:2, o:["5-10 นาที","15-20 นาที","30-45 นาที","2 ชั่วโมง"]},
+  {q:"ตามสุขอนามัยการนอน ควรหลีกเลี่ยงคาเฟอีนก่อนนอนอย่างน้อยกี่ชั่วโมง", a:2, o:["1 ชั่วโมง","2 ชั่วโมง","4 ชั่วโมง","8 ชั่วโมง"]},
+  {q:"อุณหภูมิห้องนอนที่เหมาะสมต่อการนอนหลับอยู่ที่ประมาณเท่าใด", a:1, o:["12 องศาเซลเซียส","18 องศาเซลเซียส","25 องศาเซลเซียส","30 องศาเซลเซียส"]},
+  {q:"เสียงรบกวนที่ดังเกินกี่เดซิเบลจะส่งผลให้การนอนหลับลดลง", a:2, o:["25 เดซิเบล","35 เดซิเบล","45 เดซิเบล","60 เดซิเบล"]},
+  {q:"ฮอร์โมนใดที่ช่วยให้เกิดการนอนหลับและจะหลั่งในสภาพไม่มีแสง", a:0, o:["Melatonin","Adenosine","Catecholamine","Nicotine"]},
+  {q:"อาการใดเป็นสัญญาณของการนอนไม่พอ", a:3, o:["ตื่นมาสดชื่น","มีสมาธิดีขึ้น","ความจำดีขึ้น","หิวผิดปกติ อยากกินของหวานมัน"]},
+  {q:"ไม่ควรนอนกลางวันเกินกี่นาที และไม่ควรนอนหลังเวลาใด", a:1, o:["60 นาที / หลัง 17.00 น.","30 นาที / หลัง 15.00 น.","45 นาที / หลัง 16.00 น.","20 นาที / หลัง 14.00 น."]},
+
+  // ===== นาฬิกาชีวิต (31-34) =====
+  {q:"นาฬิกาชีวิตในร่างกายถูกควบคุมด้วยกลุ่มเซลล์ชื่อใด", a:0, o:["SCN (Suprachiasmatic Nucleus)","Pineal gland","Hippocampus","Cerebellum"]},
+  {q:"กลุ่มเซลล์ SCN อยู่ในสมองส่วนใด", a:2, o:["Cerebrum","Cerebellum","Hypothalamus","Medulla"]},
+  {q:"วงจรการทำงานของร่างกายในแต่ละวันเรียกว่าอะไร", a:1, o:["REM cycle","จังหวะเซอร์คาเดียน (Circadian Rhythm)","Jet lag","Sleep latency"]},
+  {q:"ตามนาฬิกาชีวิตแบบตะวันออก ช่วงเวลา 05.00-07.00 น. เป็นเวลาของอวัยวะใด", a:3, o:["หัวใจ","ตับ","ปอด","ลำไส้ใหญ่ (ควรขับถ่าย)"]},
+
+  // ===== การขับถ่าย (35-37) =====
+  {q:"อวัยวะใดไม่เกี่ยวข้องกับการขับถ่ายปัสสาวะ", a:3, o:["ไต","ท่อไต","กระเพาะปัสสาวะ","ตับอ่อน"]},
+  {q:"ค่าความเป็นกรด-เบส (pH) ปกติของปัสสาวะประมาณเท่าใด", a:1, o:["ประมาณ 2","ประมาณ 6","ประมาณ 9","ประมาณ 12"]},
+  {q:"ภาวะท้องผูก (Constipation) หมายถึงการถ่ายอุจจาระน้อยกว่าเท่าใด", a:2, o:["น้อยกว่า 1 ครั้ง/วัน","น้อยกว่า 5 ครั้ง/สัปดาห์","น้อยกว่า 3 ครั้ง/สัปดาห์","น้อยกว่า 7 ครั้ง/สัปดาห์"]},
+
+  // ===== สื่อดิจิทัล / Cyberbullying (38-40) =====
+  {q:"เพื่อป้องกันการติดสื่อโซเชียล ควรจำกัดเวลาการใช้ไม่เกินวันละกี่ชั่วโมง", a:1, o:["1 ชั่วโมง","2 ชั่วโมง","4 ชั่วโมง","6 ชั่วโมง"]},
+  {q:"ข้อใดไม่ใช่รูปแบบของ Cyberbullying", a:3, o:["การโจมตีด้วยถ้อยคำหยาบคาย","การแอบอ้างตัวตนของผู้อื่น","การสร้างกลุ่มเพื่อโจมตีโดยเฉพาะ","การออกกำลังกายร่วมกับเพื่อน"]},
+  {q:"วิธีจัดการกับ Cyberbullying ในข้อใดถูกต้อง", a:0, o:["เก็บหลักฐาน รายงาน (report) และตัดช่องทางติดต่อ","ตอบโต้ด้วยถ้อยคำรุนแรงกลับ","แกล้งเอาคืนให้สาสม","เผยแพร่เรื่องต่อให้คนอื่นรู้"]}
+];
+
+
+const $ = id => document.getElementById(id);
+const LS_KEY = 'quiz_holistic_health_done';   // คีย์กันทำซ้ำในเครื่องนี้
+
+// ---------- กันทำซ้ำชั้นที่ 1: เครื่องนี้เคยทำแล้วหรือยัง ----------
+(function checkLocked(){
+  try{
+    const done = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+    if(done){
+      $('start').classList.add('hidden');
+      $('locked').classList.remove('hidden');
+      $('lockedInfo').innerHTML =
+        (done.name || '') + (done.klass ? ' · '+done.klass : '') + (done.no ? ' · เลขที่ '+done.no : '') +
+        '<br>คะแนน <b>' + done.score + '/' + QUESTIONS.length + '</b>' +
+        (done.finishTime ? '<br>ทำเสร็จเมื่อ ' + done.finishTime + ' น.' : '');
+    }
+  }catch(e){}
+})();
+
+function shuffle(a){
+  a = a.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+let order = [], answers = {}, cur = 0, startTime = null, student = {}, submitting = false;
+
+$('startBtn').onclick = () => {
+  const name = $('sName').value.trim();
+  const klass = $('sClass').value.trim();
+  const no = $('sNo').value.trim();
+  if(!name || !klass || !no){ $('startErr').classList.remove('hidden'); return; }
+  student = { name, klass, no };
+  order = shuffle([...Array(QUESTIONS.length).keys()]);
+  startTime = new Date();
+  $('start').classList.add('hidden');
+  $('quiz').classList.remove('hidden');
+  render();
+};
+
+function render(){
+  const idx = order[cur];
+  const item = QUESTIONS[idx];
+  $('qnLabel').textContent = 'ข้อ ' + (cur+1) + ' / ' + QUESTIONS.length;
+  $('qText').textContent = item.q;
+  const wrap = $('optWrap');
+  wrap.innerHTML = '';
+  item.o.forEach((text, oi) => {
+    const b = document.createElement('button');
+    b.className = 'opt' + (answers[idx]===oi ? ' sel' : '');
+    b.textContent = text;
+    b.onclick = () => { answers[idx] = oi; render(); };
+    wrap.appendChild(b);
+  });
+  $('progBar').style.width = ((cur+1)/QUESTIONS.length*100) + '%';
+  updateCount();
+  $('prevBtn').disabled = (cur===0);
+  const isLast = (cur === QUESTIONS.length-1);
+  $('nextBtn').textContent = isLast ? 'ส่งคำตอบ ✓' : 'ถัดไป →';
+  $('nextBtn').onclick = isLast ? submit : goNext;
+}
+function updateCount(){
+  $('answeredCnt').textContent = 'ตอบแล้ว ' + Object.keys(answers).length + '/' + QUESTIONS.length;
+}
+function goNext(){ if(cur < QUESTIONS.length-1){ cur++; render(); } }
+$('prevBtn').onclick = () => { if(cur>0){ cur--; render(); } };
+
+function submit(){
+  if(submitting) return;
+  const answered = Object.keys(answers).length;
+  if(answered < QUESTIONS.length){
+    const miss = QUESTIONS.length - answered;
+    const firstUn = order.findIndex(idx => !(idx in answers));
+    alert('ยังตอบไม่ครบ เหลืออีก ' + miss + ' ข้อ\nระบบจะพาไปยังข้อที่ยังไม่ได้ตอบ');
+    if(firstUn >= 0){ cur = firstUn; render(); }
+    return;
+  }
+  submitting = true;
+  $('nextBtn').disabled = true;
+
+  let score = 0;
+  QUESTIONS.forEach((item,i) => { if(answers[i]===item.a) score++; });
+  const finishTime = new Date();
+  const opt = {hour:'2-digit',minute:'2-digit',second:'2-digit'};
+  const dOpt = {year:'numeric',month:'short',day:'numeric'};
+  const finishStr = finishTime.toLocaleDateString('th-TH',dOpt) + ' เวลา ' + finishTime.toLocaleTimeString('th-TH',opt);
+
+  // ---------- กันทำซ้ำชั้นที่ 1: บันทึกว่าเครื่องนี้ทำแล้ว ----------
+  try{
+    localStorage.setItem(LS_KEY, JSON.stringify({
+      name: student.name, klass: student.klass, no: student.no,
+      score: score, finishTime: finishStr
+    }));
+  }catch(e){}
+
+  // แสดงผล
+  $('quiz').classList.add('hidden');
+  $('result').classList.remove('hidden');
+  $('scoreVal').textContent = score;
+  const pct = score/QUESTIONS.length*100;
+  const badge = $('badge');
+  if(pct>=80){ badge.textContent='🌟 ดีเยี่ยม'; badge.style.background='#dcfce7'; badge.style.color='#166534'; }
+  else if(pct>=60){ badge.textContent='👍 ดี'; badge.style.background='#dbeafe'; badge.style.color='#1e40af'; }
+  else if(pct>=50){ badge.textContent='✅ ผ่าน'; badge.style.background='#fef3c7'; badge.style.color='#92400e'; }
+  else { badge.textContent='📚 ควรทบทวนเพิ่มเติม'; badge.style.background='#fee2e2'; badge.style.color='#991b1b'; }
+  $('doneInfo').innerHTML =
+    student.name + ' · ' + student.klass + ' · เลขที่ ' + student.no +
+    '<br>ทำเสร็จเมื่อ ' + finishStr + ' น.';
+
+  saveToSheet(score, finishTime, finishStr);
+}
+
+function saveToSheet(score, finishTime, finishStr){
+  const st = $('saveStatus');
+  st.classList.remove('hidden');
+  st.innerHTML = '<span class="spin" style="border-color:rgba(124,58,237,.3);border-top-color:#7c3aed;width:16px;height:16px;"></span> กำลังบันทึกคะแนน...';
+
+  if(!SHEET_URL || SHEET_URL.indexOf('PASTE_YOUR')===0){
+    st.innerHTML = '⚠️ ยังไม่ได้ตั้งค่า URL ของ Google Sheet<br>คะแนนแสดงบนหน้าจอแล้ว แต่ยังไม่ถูกบันทึก';
+    return;
+  }
+
+  const payload = {
+    name: student.name, klass: student.klass, no: student.no,
+    score: score, total: QUESTIONS.length,
+    finishTime: finishStr,
+    finishISO: finishTime.toISOString()
+  };
+
+  // ---------- กันทำซ้ำชั้นที่ 2: ให้ Apps Script ตรวจชื่อซ้ำ ----------
+  fetch(SHEET_URL, {
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body: JSON.stringify(payload)
+  })
+  .then(r => r.json())
+  .then(res => {
+    if(res && res.result === 'duplicate'){
+      st.innerHTML = '⚠️ พบว่าชื่อนี้ทำแบบทดสอบไปแล้ว ระบบไม่บันทึกคะแนนซ้ำ';
+    } else if(res && res.result === 'success'){
+      st.innerHTML = '✅ บันทึกคะแนนเรียบร้อยแล้ว';
+    } else {
+      st.innerHTML = '✅ ส่งคะแนนแล้ว';
+    }
+  })
+  .catch(() => {
+    // ถ้า CORS อ่าน response ไม่ได้ ก็ถือว่าส่งไปแล้ว
+    st.innerHTML = '✅ ส่งคะแนนเรียบร้อยแล้ว';
+  });
+}
+</script>
+</body>
+</html>
